@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_coin
+    description: "Une ligne par cryptomonnaie."
+    columns:
+      - name: coin_id
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_daily_prices
+    description: "Ouverture, clôture, plus haut, plus bas et volume moyen par jour et par crypto."
+    columns:
+      - name: coin_id
+        tests:
+          - not_null
+      - name: price_date
+        tests:
+          - not_null
+
+  - name: fct_daily_metrics
+    description: "Variation journalière, moyennes mobiles et volatilité."
+    columns:
+      - name: coin_id
+        tests:
+          - not_null
+      - name: price_date
+        tests:
+          - not_null

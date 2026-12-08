@@ -1,0 +1,7 @@
+.env
+.venv/
+airflow/logs/
+__pycache__/
+*.pyc
+dbt_project/target/
+dbt_project/dbt_packages/
