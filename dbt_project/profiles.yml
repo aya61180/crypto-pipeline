@@ -10,3 +10,4 @@ crypto_pipeline:
       dbname: "{{ env_var('POSTGRES_DB') }}"
       schema: public
       threads: 2
+      
