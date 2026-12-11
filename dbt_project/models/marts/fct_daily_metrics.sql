@@ -9,13 +9,16 @@ with daily as (
 
 ),
 
-with_change as (
+with_prev as (
 
     select
         *,
         lag(close_price) over (
             partition by coin_id order by price_date
-        ) as prev_close
+        ) as prev_close,
+        lag(price_date) over (
+            partition by coin_id order by price_date
+        ) as prev_date
     from daily
 
 ),
@@ -28,10 +31,12 @@ with_pct as (
         close_price,
         avg_volume_24h,
         case
-            when prev_close is not null and prev_close > 0
+            when prev_close is not null
+             and prev_close > 0
+             and prev_date = price_date - 1
             then (close_price - prev_close) / prev_close * 100
         end as daily_change_pct
-    from with_change
+    from with_prev
 
 )
 
